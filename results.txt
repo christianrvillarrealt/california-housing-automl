@@ -1,0 +1,245 @@
+================================================================================
+CALIFORNIA HOUSING PRICE PREDICTION - AutoML + FeatureTools
+================================================================================
+
+Configuration:
+  Data Source: sklearn built-in dataset
+  AutoML Runtime: 120 seconds per model
+  Test Size: 20%
+  Random Seed: 42
+  Max FeatureTools Features: 50
+
+[STEP 1] Loading and Preparing Data...
+Loading California housing dataset from sklearn...
+Dataset shape: (20640, 9)
+Features: ['MedInc', 'HouseAge', 'AveRooms', 'AveBedrms', 'Population', 'AveOccup', 'Latitude', 'Longitude', 'Price']
+
+First few rows:
+   MedInc  HouseAge  AveRooms  ...  Latitude  Longitude  Price
+0  8.3252      41.0  6.984127  ...     37.88    -122.23  4.526
+1  8.3014      21.0  6.238137  ...     37.86    -122.22  3.585
+2  7.2574      52.0  8.288136  ...     37.85    -122.24  3.521
+3  5.6431      52.0  5.817352  ...     37.85    -122.25  3.413
+4  3.8462      52.0  6.281853  ...     37.85    -122.25  3.422
+
+[5 rows x 9 columns]
+
+No missing values found.
+Train set size: 16512
+Test set size: 4128
+
+[STEP 2] Feature Engineering...
+
+[2A] Generating Manual Features...
+Manual features created: 23 total features
+
+[2B] Generating FeatureTools Features...
+Running Deep Feature Synthesis...
+Pruning features by correlation with target...
+Features before pruning: 8
+Features after pruning: 8
+FeatureTools features created: 8 features
+
+[STEP 3] Building Experimental Datasets...
+ORIGINAL: 8 features - Original features only
+MANUAL: 23 features - Original + Manual domain features
+FEATURETOOLS: 8 features - Original + FeatureTools automated features
+COMBINED: 23 features - All features combined
+
+[STEP 4] Starting H2O Cluster and Running AutoML...
+Checking whether there is an H2O instance running at http://localhost:54321..... not found.
+Attempting to start a local H2O server...
+  Java Version: openjdk version "17.0.16" 2025-07-15; OpenJDK Runtime Environment (build 17.0.16+8-Ubuntu-0ubuntu122.04.1); OpenJDK 64-Bit Server VM (build 17.0.16+8-Ubuntu-0ubuntu122.04.1, mixed mode, sharing)
+  Starting server from /home/chrisrvt/.local/lib/python3.10/site-packages/h2o/backend/bin/h2o.jar
+  Ice root: /tmp/tmpq7x3asef
+  JVM stdout: /tmp/tmpq7x3asef/h2o_chrisrvt_started_from_python.out
+  JVM stderr: /tmp/tmpq7x3asef/h2o_chrisrvt_started_from_python.err
+  Server is running at http://127.0.0.1:54321
+Connecting to H2O server at http://127.0.0.1:54321 ... successful.
+--------------------------  -------------------------------
+H2O_cluster_uptime:         01 secs
+H2O_cluster_timezone:       America/Monterrey
+H2O_data_parsing_timezone:  UTC
+H2O_cluster_version:        3.46.0.8
+H2O_cluster_version_age:    29 days
+H2O_cluster_name:           H2O_from_python_chrisrvt_844x16
+H2O_cluster_total_nodes:    1
+H2O_cluster_free_memory:    3.816 Gb
+H2O_cluster_total_cores:    20
+H2O_cluster_allowed_cores:  20
+H2O_cluster_status:         locked, healthy
+H2O_connection_url:         http://127.0.0.1:54321
+H2O_connection_proxy:       {"http": null, "https": null}
+H2O_internal_security:      False
+Python_version:             3.10.12 final
+--------------------------  -------------------------------
+
+================================================================================
+TRAINING: ORIGINAL - Original features only
+================================================================================
+Parse progress: |████████████████████████████████████████████████████████████████████████████████████ (done)| 100%
+Parse progress: |████████████████████████████████████████████████████████████████████████████████████ (done)| 100%
+Running AutoML (max runtime: 120s)...
+AutoML progress: |███████████████████████████████████████████████████████████████████████████████████ (done)| 100%
+
+Best Model: StackedEnsemble_AllModels_3_AutoML_1_20251107_72555
+
+Top 5 Models from Leaderboard:
+model_id                                                    rmse       mse       mae     rmsle    mean_residual_deviance
+StackedEnsemble_AllModels_3_AutoML_1_20251107_72555     0.439029  0.192747  0.284836  0.131204                  0.192747
+StackedEnsemble_AllModels_4_AutoML_1_20251107_72555     0.439199  0.192896  0.284907  0.131231                  0.192896
+StackedEnsemble_AllModels_2_AutoML_1_20251107_72555     0.44519   0.198195  0.289701  0.133389                  0.198195
+StackedEnsemble_AllModels_1_AutoML_1_20251107_72555     0.44531   0.198301  0.289579  0.133389                  0.198301
+StackedEnsemble_BestOfFamily_2_AutoML_1_20251107_72555  0.450291  0.202762  0.293252  0.134866                  0.202762
+[5 rows x 6 columns]
+
+stackedensemble prediction progress: |███████████████████████████████████████████████████████████████ (done)| 100%
+/home/chrisrvt/.local/lib/python3.10/site-packages/h2o/frame.py:1983: H2ODependencyWarning: Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+
+────────────────────────────────────────────────────────────────────────────────
+RESULTS - ORIGINAL
+────────────────────────────────────────────────────────────────────────────────
+Number of Features: 8
+RMSE: 0.4301
+R² Score: 0.8589
+Within 10% Tolerance: 49.81%
+Binned Accuracy: 0.6967
+
+================================================================================
+TRAINING: MANUAL - Original + Manual domain features
+================================================================================
+Parse progress: |████████████████████████████████████████████████████████████████████████████████████ (done)| 100%
+Parse progress: |████████████████████████████████████████████████████████████████████████████████████ (done)| 100%
+Running AutoML (max runtime: 120s)...
+AutoML progress: |███████████████████████████████████████████████████████████████████████████████████ (done)| 100%
+
+Best Model: StackedEnsemble_AllModels_2_AutoML_2_20251107_72757
+
+Top 5 Models from Leaderboard:
+model_id                                                    rmse       mse       mae     rmsle    mean_residual_deviance
+StackedEnsemble_AllModels_2_AutoML_2_20251107_72757     0.44536   0.198345  0.286089  0.13283                   0.198345
+StackedEnsemble_AllModels_3_AutoML_2_20251107_72757     0.4455    0.198471  0.286049  0.132849                  0.198471
+StackedEnsemble_AllModels_1_AutoML_2_20251107_72757     0.446216  0.199109  0.286531  0.133049                  0.199109
+StackedEnsemble_BestOfFamily_3_AutoML_2_20251107_72757  0.450152  0.202636  0.291147  0.134765                  0.202636
+StackedEnsemble_BestOfFamily_2_AutoML_2_20251107_72757  0.452022  0.204324  0.292087  0.135161                  0.204324
+[5 rows x 6 columns]
+
+stackedensemble prediction progress: |███████████████████████████████████████████████████████████████ (done)| 100%
+/home/chrisrvt/.local/lib/python3.10/site-packages/h2o/frame.py:1983: H2ODependencyWarning: Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+
+────────────────────────────────────────────────────────────────────────────────
+RESULTS - MANUAL
+────────────────────────────────────────────────────────────────────────────────
+Number of Features: 23
+RMSE: 0.4341
+R² Score: 0.8562
+Within 10% Tolerance: 49.56%
+Binned Accuracy: 0.6790
+
+================================================================================
+TRAINING: FEATURETOOLS - Original + FeatureTools automated features
+================================================================================
+Parse progress: |████████████████████████████████████████████████████████████████████████████████████ (done)| 100%
+Parse progress: |████████████████████████████████████████████████████████████████████████████████████ (done)| 100%
+Running AutoML (max runtime: 120s)...
+AutoML progress: |███████████████████████████████████████████████████████████████████████████████████ (done)| 100%
+
+Best Model: StackedEnsemble_AllModels_3_AutoML_3_20251107_72959
+
+Top 5 Models from Leaderboard:
+model_id                                                    rmse       mse       mae     rmsle    mean_residual_deviance
+StackedEnsemble_AllModels_3_AutoML_3_20251107_72959     0.44275   0.196028  0.28833   0.132405                  0.196028
+StackedEnsemble_AllModels_1_AutoML_3_20251107_72959     0.44513   0.198141  0.290141  0.13316                   0.198141
+StackedEnsemble_AllModels_2_AutoML_3_20251107_72959     0.445353  0.198339  0.290265  0.133239                  0.198339
+StackedEnsemble_BestOfFamily_3_AutoML_3_20251107_72959  0.451274  0.203648  0.29549   0.135139                  0.203648
+StackedEnsemble_BestOfFamily_2_AutoML_3_20251107_72959  0.451604  0.203946  0.295057  0.135119                  0.203946
+[5 rows x 6 columns]
+
+stackedensemble prediction progress: |███████████████████████████████████████████████████████████████ (done)| 100%
+/home/chrisrvt/.local/lib/python3.10/site-packages/h2o/frame.py:1983: H2ODependencyWarning: Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+
+────────────────────────────────────────────────────────────────────────────────
+RESULTS - FEATURETOOLS
+────────────────────────────────────────────────────────────────────────────────
+Number of Features: 8
+RMSE: 1.6020
+R² Score: -0.9584
+Within 10% Tolerance: 10.71%
+Binned Accuracy: 0.2611
+
+================================================================================
+TRAINING: COMBINED - All features combined
+================================================================================
+Parse progress: |████████████████████████████████████████████████████████████████████████████████████ (done)| 100%
+Parse progress: |████████████████████████████████████████████████████████████████████████████████████ (done)| 100%
+Running AutoML (max runtime: 120s)...
+AutoML progress: |███████████████████████████████████████████████████████████████████████████████████ (done)| 100%
+
+Best Model: StackedEnsemble_AllModels_2_AutoML_4_20251107_73202
+
+Top 5 Models from Leaderboard:
+model_id                                                    rmse       mse       mae     rmsle    mean_residual_deviance
+StackedEnsemble_AllModels_2_AutoML_4_20251107_73202     0.44536   0.198345  0.286089  0.13283                   0.198345
+StackedEnsemble_AllModels_3_AutoML_4_20251107_73202     0.445514  0.198483  0.286081  0.132857                  0.198483
+StackedEnsemble_AllModels_1_AutoML_4_20251107_73202     0.446216  0.199109  0.286531  0.133049                  0.199109
+StackedEnsemble_BestOfFamily_3_AutoML_4_20251107_73202  0.450128  0.202616  0.291128  0.134767                  0.202616
+StackedEnsemble_BestOfFamily_2_AutoML_4_20251107_73202  0.452022  0.204324  0.292087  0.135161                  0.204324
+[5 rows x 6 columns]
+
+stackedensemble prediction progress: |███████████████████████████████████████████████████████████████ (done)| 100%
+/home/chrisrvt/.local/lib/python3.10/site-packages/h2o/frame.py:1983: H2ODependencyWarning: Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+
+────────────────────────────────────────────────────────────────────────────────
+RESULTS - COMBINED
+────────────────────────────────────────────────────────────────────────────────
+Number of Features: 23
+RMSE: 0.4341
+R² Score: 0.8562
+Within 10% Tolerance: 49.56%
+Binned Accuracy: 0.6790
+
+================================================================================
+FINAL COMPARISON - ALL APPROACHES
+================================================================================
+
+                                   Approach  Features     RMSE        R² Within 10%  Binned Acc
+                    Original features only         8 0.430053  0.858864     49.81%    0.696705
+         Original + Manual domain features        23 0.434089  0.856203     49.56%    0.679021
+Original + FeatureTools automated features         8 1.601959 -0.958376     10.71%    0.261143
+                     All features combined        23 0.434089  0.856203     49.56%    0.679021
+
+================================================================================
+IMPROVEMENTS OVER BASELINE (Original Features)
+================================================================================
+
+ORIGINAL + MANUAL DOMAIN FEATURES:
+  RMSE Decrease: -0.94%
+  R² Increase: -0.31%
+  Within 10% Tolerance: 49.56%
+
+ORIGINAL + FEATURETOOLS AUTOMATED FEATURES:
+  RMSE Decrease: -272.50%
+  R² Increase: -211.59%
+  Within 10% Tolerance: 10.71%
+
+ALL FEATURES COMBINED:
+  RMSE Decrease: -0.94%
+  R² Increase: -0.31%
+  Within 10% Tolerance: 49.56%
+
+================================================================================
+BEST PERFORMING APPROACH: ORIGINAL FEATURES ONLY
+RMSE: 0.4301
+R²: 0.8589
+================================================================================
+H2O session _sid_9032 closed.
+
+✓ Experiment completed successfully!
